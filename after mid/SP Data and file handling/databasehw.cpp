@@ -1,6 +1,8 @@
 #include<iostream>
 #include<string>
 #include<typeinfo>
+#include<fstream>
+#include <cstdlib>
 using namespace std;
 #define MAX 80
 class person{
@@ -61,6 +63,7 @@ class student: public person{
         person::getter();
         cout<<"Registration number: "<<regNo;
         cout<<endl<<"CGPA: "<<cgpa<<endl;
+        cout<<endl;
     }
     void outstanding(){
         if(cgpa>=3.5){
@@ -69,6 +72,10 @@ class student: public person{
         }
     }
 };
+
+void saveToDisk(person* pp[], int );
+void loadFromDisk(person* pp[], int&);
+
 int main(){
     person *p[MAX];
     int count=0, choice;
@@ -78,7 +85,10 @@ int main(){
         cout<<"2. Create Professor Object and Store Data"<<endl;
         cout<<"3. Display All Data"<<endl;
         cout<<"4. Display Outstanding"<<endl;
-        cout<<"5. Exit"<<endl;
+        cout<<"5. Display All Data and Counts"<<endl;
+        cout<<"6. Save to Disk"<<endl;
+        cout<<"7. Read from Disk"<<endl;
+        cout<<"8. Exit"<<endl;
         cout<<"Enter your choice: ";
         cin>>choice;
         switch(choice){
@@ -126,7 +136,44 @@ int main(){
                     }
                 }
                 break;}
+            
             case 5:
+                if(count==0){
+                    cout<<"No data to display!"<<endl;
+                    break;
+                }
+                else{
+                    int pc=0,sc=0;
+                for(int i=0;i<count;i++){
+                    if (typeid(*p[i]) == typeid(student)) {
+                        cout<<"---Student Data---"<<endl;
+                        p[i]->getter();
+                        sc++;
+                    } 
+                    else if (typeid(*p[i]) == typeid(professor)) {
+                        cout<<"---Professor Data---"<<endl;
+                        p[i]->getter();
+                        pc++;
+                    }                  
+                }
+                cout<<"Total Students: "<<sc<<endl;
+                cout<<"Total Professors: "<<pc<<endl;
+                break;}
+            
+            case 6:
+                saveToDisk(p, count);
+                cout<<"Data saved to disk."<<endl;
+                break;
+
+            case 7:
+                for (int i = 0; i < count; i++) {
+                    delete p[i];
+                }
+                loadFromDisk(p, count);
+                cout<<"Data loaded from disk."<<endl;
+                break;
+
+            case 8:
                 for (int i = 0; i < count; i++) {
                     delete p[i];
                 }
@@ -136,6 +183,55 @@ int main(){
                 cout<<"Invalid choice!"<<endl;
         }
 
-    } while(choice!=5);
+    } while(choice!=8);
+    return 0;
 
+}
+
+void saveToDisk(person* pp[], int cc)
+{
+    fstream file;
+    char ch;
+    file.open("person.dat", ios::out|ios::binary);
+    if(!file){
+       cout<<"Error...";
+       exit(-1); 
+    }
+    for(int i=0;i<cc;i++){
+        if(typeid(*pp[i]) == typeid(student)){
+            ch='s';
+            file.write(&ch, sizeof(ch));
+            file.write((char*)&*pp[i], sizeof(student));
+        }
+        else if(typeid(*pp[i]) == typeid(professor)){
+            ch='p';
+            file.write(&ch, sizeof(ch));
+            file.write((char*)&*pp[i], sizeof(professor));
+        }
+    }
+}
+
+void loadFromDisk(person* pp[], int& cc)
+{
+    fstream file;
+    char ch;
+    file.open("person.dat", ios::in|ios::binary);
+    if(!file){
+       cout<<"Error...";
+       exit(-1); 
+    }
+    while(file){
+        file.read(&ch, sizeof(ch));
+        if(ch=='s'){
+            pp[cc] = new student;
+            file.read((char*)&*pp[cc], sizeof(student));
+            cc++;
+        }
+        else if(ch=='p'){
+            pp[cc] = new professor;
+            file.read((char*)&*pp[cc], sizeof(professor));
+            cc++;
+        }
+
+    }
 }
