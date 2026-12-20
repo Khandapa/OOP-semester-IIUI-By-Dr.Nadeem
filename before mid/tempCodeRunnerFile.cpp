@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 #include<cctype>
+#include<cstdlib>
 using namespace std;
 
 class myString{
@@ -8,6 +9,9 @@ class myString{
 public:
     myString(){
         str = "\0";
+    }
+    myString(string s){
+        str = s;
     }
     void setter();
     string getter();
@@ -20,6 +24,7 @@ public:
     //void reverse();//self added
     int search(myString &);
     //void comparison();
+    myString operator-( myString& );
 };
 
 void myString::setter(){
@@ -76,10 +81,33 @@ int myString::statistics(){
     return 0;
 }
     
+myString myString::operator-(myString& S)
+{
+    int L1 = getlength();
+    int L2 = S.getlength();
+    myString result(str);
+
+    if (L2 > L1)
+    {
+        exit(-1);
+    }
+
+    int pos = search(S);
+    if (pos == -1 || L2 == 0)
+    {
+        cout << "Record not found! No deletion" << endl;
+        return result;
+    }
+
+    result.str.erase(pos, L2);
+    return result;
+}
+
 
 int main(){
-    myString s,s1,s2; 
-    s.setter();
+   /* myString s,s1,s2;
+
+   / s.setter();
     cout<<"String: "<<s.getter()<<endl;
     cout<<"Length: "<<s.getlength()<<endl;
     cout<<"search strimg : ";
@@ -93,7 +121,15 @@ int main(){
         cout << "Search found : Starting Index: " << pos << endl;
     } else {
         cout << "Search not found" << endl;
-    }
+    }*/
+
+
+    myString S1("I Love Pakistan."), S2("Love"), S3;
+    S3 = S1 - S2; // deletion operation
+    cout << "After deletion: " << S3.getter() << endl;
+
+
+
     return 0;
 }
 void myString :: convert2UC(){
