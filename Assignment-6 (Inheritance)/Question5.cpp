@@ -11,11 +11,11 @@ private:
 public:
     void getdata()
     {
-        cout << "\n   Enter last name: ";
-        cin.ignore();
+        cout << "\n   Enter name: ";
         getline(cin, name);
         cout << "   Enter number: ";
         cin >> number;
+        cin.ignore(1000, '\n');
     }
     void putdata()
     {
@@ -37,9 +37,11 @@ public:
         employee::getdata();
         cout << "   Enter compensation: ";
         cin >> compensation;
+        cin.ignore(1000, '\n');
         cout << "   Enter pay period (h=hourly, w=weekly, m=monthly): ";
         char p;
         cin >> p;
+        cin.ignore(1000, '\n');
         p = tolower(p);
         switch (p)
         {
@@ -87,7 +89,6 @@ public:
     {
         employee2::getdataE2();
         cout << "   Enter title: ";
-        cin.ignore();
         getline(cin, title);
     }
     void putdata()
@@ -108,6 +109,7 @@ public:
         employee2::getdataE2();
         cout << "   Enter number of pubs: ";
         cin >> pubs;
+        cin.ignore(1000, '\n');
     }
     void putdata()
     {

@@ -13,8 +13,9 @@ public:
     void readData();
     void dispData() const;
 
-    airTime operator+(const airTime &T) const;
-    airTime operator-(const airTime &T) const;
+    //airTime operator+(const airTime &T);
+    friend airTime operator+(const airTime &T1, const airTime &T2);//we make it friend function
+    airTime operator-(const airTime &T) ;
     airTime operator=(const airTime &T);
 
     airTime operator++();      // Prefix
@@ -74,14 +75,16 @@ void airTime::dispData() const
          << setfill(' ') << endl;
 }
 
-airTime airTime::operator+(const airTime &T) const
+airTime operator+(const airTime &T1, const airTime &T2)
 {
-    return airTime(hrs + T.hrs,
-                   min + T.min,
-                   sec + T.sec);
+    airTime temp;
+    temp.hrs = T1.hrs + T2.hrs;
+    temp.min = T1.min + T2.min;
+    temp.sec = T1.sec + T2.sec;
+    return temp;
 }
 
-airTime airTime::operator-(const airTime &T) const
+airTime airTime::operator-(const airTime &T) 
 {
     return airTime(hrs - T.hrs,
                    min - T.min,

@@ -17,12 +17,12 @@ public:
     void convert2UC();
     void convert2LC();
     void convert2CC();
+    int search( myString &);
+    int comparison(myString &); 
     
     // Operator Overloading for Concatenation (Returns a new myString object)
-    myString operator+(const myString &ss);
-    
-    int search(myString &);
-    int comparison(myString &); 
+    myString operator+( myString &);
+    myString operator-( myString &);
 };
 
 void myString::setter(){
@@ -124,7 +124,7 @@ void myString::convert2LC(){
     }
 }
 
-int myString::search(myString &ss) {
+int myString::search( myString &ss) {
     int l1 = getlength();
     int l2 = ss.getlength();
     if(l2 > l1) return -1;
@@ -146,6 +146,18 @@ int myString::search(myString &ss) {
         }
     }
     return -1; 
+
+    /*if (l2 == 0) return 0;
+if (l2 > l1) return -1;
+
+for (int i = 0; i <= l1 - l2; i++) {
+    int j = 0;
+    while (j < l2 && st[i + j] == ss.st[j]) {
+        j++;
+    }
+    if (j == l2) return i;
+}
+return -1;*/
 }
 
 void myString::convert2CC() {
@@ -174,8 +186,17 @@ int myString::comparison(myString &ss) {
 }
 
 
-myString myString::operator+(const myString &ss) {
+myString myString::operator+( myString &ss) {
     myString result;
     result.str =str + ss.str; 
+    return result;
+}
+myString myString::operator-( myString &ss) {
+    myString result;
+    result.str = str;
+    int pos = search(ss);
+    if (pos != -1) {
+        result.str.erase(pos, ss.str.length());
+    }
     return result;
 }

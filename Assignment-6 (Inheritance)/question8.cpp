@@ -106,7 +106,7 @@ int main() {
     );
     
     Pstring2 p2;
-    p2.left(pL, 10);
+    p2.left(pL, 11);
     p2.display();
     p2.mid(pL,20,30);
     p2.display();
