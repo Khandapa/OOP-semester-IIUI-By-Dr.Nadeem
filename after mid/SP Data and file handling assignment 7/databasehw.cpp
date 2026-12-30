@@ -209,6 +209,7 @@ void saveToDisk(person* pp[], int cc)
             file.write((char*)&*pp[i], sizeof(professor));
         }
     }
+    file.close();
 }
 
 void loadFromDisk(person* pp[], int& cc)
@@ -234,4 +235,5 @@ void loadFromDisk(person* pp[], int& cc)
         }
 
     }
+    file.close();
 }
